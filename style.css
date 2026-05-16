@@ -1,0 +1,80 @@
+/* 重置基本樣式，讓網頁貼齊邊緣 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "微軟正黑體", sans-serif;
+    background-color: #f0f0f0;
+    /* 讓整個畫面不可滾動，滾動交給 PDF 容器 */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 頂部工具列的外觀 */
+#toolbar {
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+/* 工具群組排版 */
+.tool-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-left: 1px solid #666;
+    padding-left: 20px;
+}
+
+/* 按鈕的基本外觀 */
+button {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* 顯示 PDF 的大容器 */
+#pdf-container {
+    flex: 1; /* 佔滿剩餘空間 */
+    overflow: auto; /* 內容太多時出現卷軸 */
+    display: flex;
+    justify-content: center; /* 讓 PDF 置中顯示 */
+    padding: 20px;
+}
+
+/* PDF 單頁的外觀 (包含圖片與文字層) */
+.page-wrapper {
+    position: relative; /* 這是絕對定位的基準點 */
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* 讓 PDF.js 的文字層精準覆蓋在圖片上，這是能選取文字與高亮的關鍵！ */
+.textLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.2; /* 開發時可以調高這個數值來看文字層有沒有對齊，平常設 0.2 即可 */
+}
+
+/* 自己畫的高亮標註外觀 */
+.custom-highlight {
+    position: absolute;
+    mix-blend-mode: multiply; /* 讓高亮顏色與底下的文字疊加，看起來像螢光筆 */
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+/* 當滑鼠移到高亮處時，給一點提示 */
+.custom-highlight:hover {
+    border: 1px dashed red;
+}

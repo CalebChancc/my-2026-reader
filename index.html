@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的專屬 PDF 閱讀與標註器</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+</head>
+<body>
+    <div id="toolbar">
+        <input type="file" id="file-upload" accept="application/pdf" />
+        
+        <div id="tools" style="display: none;">
+            <span class="tool-group">
+                <button class="color-btn" data-color="rgba(255, 255, 0, 0.4)" style="background-color: yellow;">黃色</button>
+                <button class="color-btn" data-color="rgba(144, 238, 144, 0.4)" style="background-color: lightgreen;">綠色</button>
+                <button class="color-btn" data-color="rgba(255, 192, 203, 0.4)" style="background-color: pink;">粉紅</button>
+                <button id="clear-highlight-btn">清除選取標註</button>
+            </span>
+            
+            <span class="tool-group">
+                <button id="prev-page">上一頁</button>
+                <span id="page-info">第 <span id="page-num">0</span> 頁 / 共 <span id="page-count">0</span> 頁</span>
+                <button id="next-page">下一頁</button>
+            </span>
+        </div>
+    </div>
+
+    <div id="pdf-container">
+        <div id="pdf-viewer">
+            </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
